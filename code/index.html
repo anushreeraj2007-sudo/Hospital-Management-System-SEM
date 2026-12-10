@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description" content="Hospital Management System">
+  <meta name="theme-color" content="#2563eb">
+
+  <title>Hospital Management System</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ==================== AUTHENTICATION ==================== -->
+  <section id="auth" aria-labelledby="authTitle">
+
+    <div class="auth-wrapper">
+
+      <div class="auth-brand">
+        <div class="hospital-icon">✚</div>
+        <span>HMS</span>
+      </div>
+
+      <form id="authForm" class="auth-card">
+
+        <div class="auth-header">
+          <span class="welcome-badge">Healthcare Management</span>
+
+          <h1 id="authTitle">
+            Hospital Management System
+          </h1>
+
+          <p id="authSub">
+            Log in to continue.
+          </p>
+        </div>
+
+        <!-- Patient Registration -->
+        <div id="regFields" hidden>
+
+          <div class="section-title">
+            <span>👤</span>
+            Patient Information
+          </div>
+
+          <label>
+            Full name
+            <input
+              name="name"
+              type="text"
+              autocomplete="name"
+              placeholder="Enter your full name"
+            >
+          </label>
+
+          <div class="row">
+
+            <label>
+              Age
+              <input
+                name="age"
+                type="number"
+                min="0"
+                max="120"
+                placeholder="Age"
+              >
+            </label>
+
+            <label>
+              Gender
+              <select name="gender">
+                <option value="">Select</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+
+          </div>
+
+          <label>
+            Phone
+            <input
+              name="phone"
+              type="tel"
+              autocomplete="tel"
+              placeholder="Enter phone number"
+            >
+          </label>
+
+        </div>
+
+        <!-- Login Details -->
+        <div class="section-title">
+          <span>🔐</span>
+          Account Details
+        </div>
+
+        <label>
+          Username
+          <input
+            name="username"
+            type="text"
+            required
+            autocomplete="username"
+            placeholder="Enter username"
+          >
+        </label>
+
+        <label>
+          Password
+          <input
+            name="password"
+            type="password"
+            required
+            autocomplete="current-password"
+            placeholder="Enter password"
+          >
+        </label>
+
+        <button
+          class="btn primary-btn"
+          id="authBtn"
+          type="submit"
+        >
+          Log in
+        </button>
+
+        <p class="switch">
+          <a href="#" id="authSwitch">
+            New patient? Create an account
+          </a>
+        </p>
+
+      </form>
+
+      <p class="auth-footer">
+        Secure • Reliable • Patient-focused healthcare management
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==================== APPLICATION ==================== -->
+  <div id="app" hidden>
+
+    <!-- Sidebar -->
+    <aside id="sidebar">
+
+      <div class="brand-section">
+
+        <div class="brand-logo">
+          ✚
+        </div>
+
+        <div>
+          <div class="brand">HMS</div>
+          <small>Hospital Management</small>
+        </div>
+
+      </div>
+
+      <!-- Role will be populated by app.js -->
+      <div class="user-role" id="userRole" aria-live="polite">
+        <span class="role-icon">●</span>
+        <span id="roleText">User</span>
+      </div>
+
+      <nav
+        id="menu"
+        aria-label="Main navigation"
+      ></nav>
+
+      <div class="sidebar-footer">
+
+        <div class="me">
+
+          <div class="user-avatar" aria-hidden="true">
+            <span id="avatarLetter">U</span>
+          </div>
+
+          <div class="user-info">
+            <strong id="who">User</strong>
+            <small id="userStatus">Online</small>
+          </div>
+
+        </div>
+
+        <button
+          class="btn ghost logout-btn"
+          id="logout"
+          type="button"
+          aria-label="Log out"
+        >
+          ⇥
+          <span>Log out</span>
+        </button>
+
+      </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main id="main">
+
+      <!-- Top bar -->
+      <header class="topbar">
+
+        <div class="page-heading">
+          <span class="mobile-menu" aria-hidden="true">☰</span>
+          <div>
+            <h2 id="pageTitle">Dashboard</h2>
+            <p id="pageSubtitle">
+              Welcome to the Hospital Management System
+            </p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+
+          <button
+            class="icon-btn"
+            type="button"
+            aria-label="Notifications"
+            title="Notifications"
+          >
+            🔔
+          </button>
+
+          <div class="top-user">
+            <div class="user-avatar small">
+              <span id="topAvatarLetter">U</span>
+            </div>
+
+            <span id="topUserName">User</span>
+          </div>
+
+        </div>
+
+      </header>
+
+
+      <!-- Dynamic application content -->
+      <section
+        id="content"
+        aria-live="polite"
+      ></section>
+
+    </main>
+
+  </div>
+
+
+  <!-- ==================== MODAL ==================== -->
+  <div
+    id="modal"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+
+    <div class="modal-overlay"></div>
+
+    <div class="modal-card">
+
+      <button
+        class="modal-close"
+        type="button"
+        aria-label="Close"
+      >
+        ×
+      </button>
+
+      <form id="modalForm">
+        <!-- Dynamic form generated by app.js -->
+      </form>
+
+    </div>
+
+  </div>
+
+
+  <!-- Application JavaScript -->
+  <script src="app.js"></script>
+
+</body>
+</html>
